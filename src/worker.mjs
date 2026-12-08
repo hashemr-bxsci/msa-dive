@@ -82,7 +82,13 @@ export class Room {
       t.ans = String(m.text || '').slice(0, 60);
       if (Object.values(S.teams).filter(x => x.on).every(x => x.ans !== null)) return this.reveal();
     } else if (ctx.role === 'host') {
-      if (m.t === 'next' && (S.phase === 'lobby' || S.phase === 'reveal') && Object.keys(S.teams).length) this.startRound();
+      if (m.t === 'next' && (S.phase === 'lobby' || S.phase === 'reveal') && Object.keys(S.teams).length) {
+        if (S.phase === 'lobby') {
+          S.phase = 'intro';
+          clearTimeout(this.timer);
+          this.timer = setTimeout(() => { this.startRound(); this.push(); }, 4500);
+        } else this.startRound();
+      }
       else if (m.t === 'reveal' && S.phase === 'question') return this.reveal();
       else if (m.t === 'award' && S.teams[m.id] && S.phase === 'reveal') {
         const pts = Math.max(-1000, Math.min(1000, Number(m.pts) || 0));
@@ -109,7 +115,7 @@ export class Room {
     if (S.round >= Q.length) { S.phase = 'final'; return; }
     S.phase = 'question';
     S.deadline = Date.now() + SECS * 1000;
-    for (const t of Object.values(S.teams)) Object.assign(t, { ans: null, gain: 0, hit: null });
+    for (const t of Object.values(S.teams)) Object.assign(t, { ans: null, gain: 0, hit: null, pts: 0 });
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.reveal(), SECS * 1000 + 500);
   }
@@ -122,6 +128,7 @@ export class Room {
     for (const t of Object.values(S.teams)) {
       const m = t.ans ? match(list, t.ans) : null;
       t.gain = m ? m[0] : 0;
+      t.pts = t.gain;
       t.hit = m ? m[1] : null;
       t.score += t.gain;
     }
@@ -138,7 +145,7 @@ export class Room {
       me: ctx.id, host: ctx.role === 'host',
       teams: Object.entries(S.teams).map(([id, x]) => ({
         id, name: x.name, score: x.score, on: x.on, done: x.ans !== null,
-        ans: rev ? x.ans : undefined, gain: rev ? x.gain : 0, hit: rev ? x.hit : null,
+        ans: rev ? x.ans : undefined, gain: rev ? x.gain : 0, pts: rev ? x.pts || 0 : 0, hit: rev ? x.hit : null,
       })),
       board: rev ? cur.a.map(r => [r[0], r[1]]).sort((a, b) => b[0] - a[0]).slice(0, 8) : null,
     };
