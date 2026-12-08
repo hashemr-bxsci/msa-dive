@@ -3,7 +3,7 @@ import { QUESTIONS } from './questions.mjs';
 // Questions that still start with TODO are skipped.
 const Q = QUESTIONS.filter(x => !x.q.startsWith('TODO'));
 
-const SECS = 25, MAX_TEAMS = 4;
+const SECS = 25;
 
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
@@ -29,15 +29,16 @@ export function match(list, ans) {
     for (const a of aliases) {
       const y = norm(a);
       const tol = y.length >= 9 ? 2 : y.length >= 5 ? 1 : 0;
-      if (lev(n, y) <= tol && (!best || pts > best[0])) best = [pts, aliases[0]];
+      const d = lev(n, y);
+      if (d <= tol && (!best || d < best[2] || (d === best[2] && pts > best[0]))) best = [pts, aliases[0], d];
     }
   }
-  return best;
+  return best ? [best[0], best[1]] : null;
 }
 
 export class Room {
   constructor() {
-    this.s = { phase: 'lobby', round: -1, teams: {}, hostTok: null, deadline: 0 };
+    this.s = { phase: 'lobby', round: -1, teams: {}, hostTok: null, deadline: 0, max: 4 };
     this.socks = new Map();
     this.timer = null;
   }
@@ -70,7 +71,7 @@ export class Room {
       let id = Object.keys(S.teams).find(i => S.teams[i].tok === m.tok);
       if (!id) {
         if (S.phase !== 'lobby') return this.err(ws, 'That game already started.');
-        if (Object.keys(S.teams).length >= MAX_TEAMS) return this.err(ws, 'All 4 team spots are taken.');
+        if (Object.keys(S.teams).length >= S.max) return this.err(ws, 'All ' + S.max + ' team spots are taken.');
         id = 't' + Math.random().toString(36).slice(2, 8);
         S.teams[id] = { name: String(m.name || '').trim().slice(0, 20) || 'Team ' + (Object.keys(S.teams).length + 1), score: 0, tok: m.tok, ans: null, gain: 0, hit: null, on: true };
       }
@@ -93,6 +94,10 @@ export class Room {
       else if (m.t === 'award' && S.teams[m.id] && S.phase === 'reveal') {
         const pts = Math.max(-1000, Math.min(1000, Number(m.pts) || 0));
         S.teams[m.id].score += pts; S.teams[m.id].gain += pts;
+      } else if (m.t === 'skip' && S.phase === 'question') {
+        this.startRound();
+      } else if (m.t === 'max' && S.phase === 'lobby') {
+        S.max = Math.max(2, Object.keys(S.teams).length, Math.min(8, Math.round(Number(m.n)) || 4));
       } else if (m.t === 'end' && (S.phase === 'question' || S.phase === 'reveal')) {
         if (S.phase === 'question') this.reveal();
         clearTimeout(this.timer);
@@ -139,7 +144,7 @@ export class Room {
   view(ctx) {
     const S = this.s, cur = Q[S.round], rev = S.phase === 'reveal';
     return {
-      t: 'state', phase: S.phase, round: S.round, total: Q.length, secs: SECS,
+      t: 'state', phase: S.phase, round: S.round, total: Q.length, secs: SECS, max: S.max,
       q: cur && (S.phase === 'question' || rev) ? cur.q : null,
       left: S.phase === 'question' ? Math.max(0, S.deadline - Date.now()) : 0,
       me: ctx.id, host: ctx.role === 'host',
