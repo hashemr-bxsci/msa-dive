@@ -3,6 +3,7 @@
 // Matching ignores capitals, spaces, punctuation, and tolerates small typos.
 // Have someone knowledgeable review the Islamic questions before game day.
 // Questions whose text starts with "TODO" are skipped automatically.
+// Board-member rows are ordered common (top) to rare (bottom). Reorder points to match your club.
 
 export const QUESTIONS = [
   {
@@ -28,6 +29,15 @@ export const QUESTIONS = [
     ],
   },
   {
+    q: 'Name a Bronx Sci MSA event.',
+    a: [
+      [100, 'Jummah'], [150, 'Halaqah', 'Halaqa'], [200, 'Intro to MIST', 'MIST intro', 'Intro MIST'],
+      [250, 'Jeopardy', 'MSA Jeopardy', 'Jeapordy'], [300, 'MIST recap', 'MIST Recap'], [400, 'Collab', 'Collaboration'],
+      [500, 'Jinn meeting', 'Jinn', 'Jinn night'], [600, 'Water Wars', 'Water War', 'Water fight'],
+      [700, 'MIST soccer event', 'MIST soccer', 'Soccer event', 'Soccer'],
+    ],
+  },
+  {
     q: 'Name a month of the Islamic calendar.',
     a: [
       [100, 'Ramadan', 'Ramadhan'], [150, 'Muharram'], [200, 'Shawwal'], [200, 'Dhul Hijjah', 'Dhul Hijja', 'Zul Hijjah'],
@@ -43,6 +53,15 @@ export const QUESTIONS = [
       [200, 'Chicken', 'Halal chicken'], [250, 'Pakora', 'Pakoras'], [300, 'Soup', 'Lentil soup', 'Shorba', 'Harira'],
       [350, 'Baklava'], [400, 'Falafel'], [450, 'Pizza'], [500, 'Jalebi'], [600, 'Rooh Afza', 'Rooh Afzah'],
       [700, 'Kunafa', 'Knafeh', 'Kunafah'], [750, 'Haleem'], [900, 'Qatayef', 'Katayef'],
+    ],
+  },
+  {
+    q: 'Name a previous Bronx Sci MSA board member.',
+    a: [
+      [100, 'Rehan'], [150, 'Tahiwd'], [200, 'Sabia'], [250, 'Sabiha'], [300, 'Arshaq'], [350, 'Morium'],
+      [400, 'Reditha', 'Reditha Yousafo'], [450, 'Hassanat', 'Hassanat Ishola'], [500, 'Tasnim Maisha', 'Tasnim', 'Maisha'],
+      [600, 'Tameem'], [700, 'Mariam Moazzam', 'Mariam', 'Moazzam'], [800, 'Tanisha Khan', 'Tanisha'],
+      [900, 'Zabed Iqbal', 'Zabed'], [950, 'Humairah Chowdhury', 'Humairah'], [1000, 'Shad Talha', 'Shad'],
     ],
   },
   {
@@ -66,6 +85,10 @@ export const QUESTIONS = [
     ],
   },
   {
+    q: 'What is the name of the Bronx Science MSA team at MIST?',
+    a: [[300, 'Brigade', 'BxSci Brigade', 'Bronx Science Brigade', 'The Brigade']],
+  },
+  {
     q: 'Name something that happens at Friday Jummah.',
     a: [
       [100, 'Khutbah', 'Sermon', 'Speech'], [100, 'Prayer', 'Salah', 'Jummah prayer'], [100, 'Wudu', 'Ablution'],
@@ -83,6 +106,18 @@ export const QUESTIONS = [
       [450, 'Ashura', 'Day of Ashura'], [500, 'Mawlid', 'Mawlid an-Nabi'], [600, 'Isra and Miraj', 'Isra Miraj', 'Israa Miraj'],
       [700, 'Day of Arafah', 'Arafah', 'Arafat'], [800, 'Islamic New Year', 'Hijri New Year'],
       [900, 'Shab-e-Barat', 'Mid-Shaban', 'Laylat al-Baraat'],
+    ],
+  },
+  {
+    q: 'Name a MIST competition.',
+    a: [
+      [100, 'Basketball'], [100, 'Debate'], [150, 'Spoken Word'], [150, 'Quran Recitation', 'Recitation'],
+      [200, 'Poetry'], [200, 'Science Fair'], [200, 'Math Olympics', 'Math'], [250, 'Quiz Bowl', 'Scholastic Bowl', 'MIST Scholastic Bowl'],
+      [250, 'Knowledge Test'], [300, 'Photography'], [300, 'Improv'], [300, 'Business Venture'],
+      [350, 'Humanitarian Service', 'Humanitarian'], [350, '2D Art'], [400, 'Quran Memorization', 'Memorization'], [400, 'Nasheed'],
+      [450, 'Short Fiction'], [500, 'Fashion Design'], [500, '3D Art'], [550, 'Chess'], [550, 'Extemporaneous Speaking', 'Extemp'],
+      [600, 'Original Oratory', 'Oratory'], [650, 'Prepared Essay'], [700, 'Extemporaneous Essay'], [700, 'Social Media'],
+      [800, 'Culinary Arts', 'Cooking'], [800, 'Short Film'], [900, 'Scrapbook', 'Scrapbooks'],
     ],
   },
   {
@@ -104,6 +139,15 @@ export const QUESTIONS = [
     ],
   },
   {
+    q: 'Name a nasheed artist.',
+    a: [
+      [100, 'Maher Zain'], [100, 'Sami Yusuf'], [150, 'Mishary Alafasy', 'Mishary Rashid Alafasy', 'Alafasy'], [200, 'Harris J'],
+      [250, 'Humood', 'Humood AlKhudher'], [300, 'Raef'], [350, 'Native Deen'], [400, 'Zain Bhikha'],
+      [450, 'Yusuf Islam', 'Cat Stevens'], [500, 'Ahmed Bukhatir', 'Bukhatir'], [600, 'Omar Esa'], [700, 'Dawud Wharnsby'],
+      [750, 'Muhammad al Muqit', 'Al Muqit'], [800, 'Hamza Namira'], [900, 'Siedd'],
+    ],
+  },
+  {
     q: 'Name something you would hear at an MSA meeting.',
     a: [
       [100, 'Assalamu alaykum', 'Salam', 'Salaam'], [100, 'Bismillah'], [100, 'Mashallah'], [100, 'Inshallah'],
@@ -120,6 +164,10 @@ export const QUESTIONS = [
       [350, 'Zamzam', 'Well of Zamzam'], [400, 'Mina'], [500, 'Muzdalifah'], [500, 'Safa'], [500, 'Marwa'],
       [700, 'Jamarat', 'Jamrat'], [800, 'Masjid al-Haram', 'Grand Mosque'], [900, 'Maqam Ibrahim', 'Station of Abraham'],
     ],
+  },
+  {
+    q: 'What place did Bronx Science Brigade win at MIST NY Regionals in 2023?',
+    a: [[500, 'Second', '2nd', 'Second place', '2nd place', '2']],
   },
   {
     q: 'Name something an MSA does for events or fundraising.',
@@ -151,14 +199,4 @@ export const QUESTIONS = [
     ],
   },
 
-  // ---- BRONX SCI MSA HISTORY: FILL THESE IN WITH REAL FACTS ----
-  // Replace the TODO text and answers. They are skipped until you change "TODO".
-  {
-    q: 'TODO: Add a Bronx Science MSA history question here.',
-    a: [[500, 'FILL IN']],
-  },
-  {
-    q: 'TODO: Add a second Bronx Science MSA history question here.',
-    a: [[500, 'FILL IN']],
-  },
 ];
